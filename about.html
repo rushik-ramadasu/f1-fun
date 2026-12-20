@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About · GridMash</title>
+<meta name="description" content="About GridMash and the photographers whose freely licensed Wikimedia Commons photos it uses.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div class="dark">
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span>GridMash</a>
+      <div class="links">
+        <a href="index.html">Home</a>
+        <a href="drivers.html">Drivers</a>
+        <a href="about.html" aria-current="page">About</a>
+        <a class="cta" href="play.html">Play</a>
+      </div>
+    </nav>
+    <div style="padding:24px 0 40px">
+      <h1>About</h1>
+      <p class="lede">A fan-made game for picking your favourite Formula 1 drivers, two at a time.</p>
+    </div>
+  </div>
+  <div class="kerb" aria-hidden="true"></div>
+</div>
+<section>
+  <div class="wrap">
+    <h2>About the game</h2>
+    <p class="sub">GridMash is a fan-made head-to-head picker for Formula 1 fans. Put legends and modern stars side by side, back your favourites, settle classic paddock debates and crown your all-time champion. Your run progress and vote tally are saved right in your browser. The driver order is a fan's judgement, not an official ranking, and this site is not affiliated with Formula 1, the FIA, any constructor or driver.</p>
+    <details class="credits">
+      <summary>Photo credits</summary>
+      <p class="sub">Driver portraits are fetched from Wikipedia / Wikimedia Commons under free licences (CC BY, CC BY-SA, CC0, or public domain), shown cropped and resized.</p>
+      <div class="scroll">
+        <table class="stack" id="tbl">
+          <thead><tr><th>Driver</th><th>Author</th><th>Licence</th><th>Source</th></tr></thead>
+          <tbody><tr><td colspan="4">Loading credits…</td></tr></tbody>
+        </table>
+      </div>
+    </details>
+  </div>
+</section>
+<footer class="dark">
+  <div class="wrap">
+    <span>GridMash. A fan-made game, not affiliated with Formula 1, the FIA, or any team.</span>
+    <a href="play.html">Play now</a>
+  </div>
+</footer>
+<script>
+{
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const L = ['Driver', 'Author', 'Licence', 'Source'];
+Promise.all([
+  fetch('drivers.json').then(r => r.json()),
+  fetch('credits.json').then(r => r.json()).catch(() => ({}))
+]).then(([D, C]) => {
+  document.querySelector('#tbl tbody').innerHTML = D.slice().sort((a, b) => a.name.localeCompare(b.name)).map(d => {
+    const c = C[d.id] || { author: 'Unavailable', license: 'Fallback monogram', source: '' };
+    const src = /^https:\/\/(commons\.wikimedia|en\.wikipedia)\.org\//.test(c.source)
+      ? `<a href="${esc(c.source)}" target="_blank" rel="noopener">Source</a>` : '';
+    return `<tr>${[esc(d.name), esc(c.author), esc(c.license), src].map((v, i) => `<td data-l="${L[i]}">${v}</td>`).join('')}</tr>`;
+  }).join('');
+}).catch(() => {
+  document.querySelector('#tbl tbody').innerHTML = '<tr><td colspan="4">Could not load credits. Reload to try again.</td></tr>';
+});
+}
+</script>
+</body>
+</html>

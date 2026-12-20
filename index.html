@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GridMash</title>
+<meta name="description" content="Pick the better Formula 1 driver, two at a time. Every driver gets a single shot, and the challengers get tougher until a champion is crowned.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div class="dark">
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span>GridMash</a>
+      <div class="links">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="drivers.html">Drivers</a>
+        <a href="about.html">About</a>
+        <a class="cta" href="play.html">Play</a>
+      </div>
+    </nav>
+    <div class="hero">
+      <div>
+        <h1>Who's the better F1 driver?</h1>
+        <p class="lede">Two drivers, one click. The one you pick stays on, the other is out, and the challengers keep getting tougher until one champion takes the chequered flag.</p>
+        <div class="btns">
+          <a class="btn go" href="play.html">Lights out — Play</a>
+          <a class="btn ghost" href="drivers.html">See all drivers</a>
+        </div>
+        <div class="stats">
+          <span><b id="nD">48</b>drivers</span>
+          <span><b id="nT">10</b>teams</span>
+          <span><b>1</b>champion per run</span>
+        </div>
+      </div>
+      <div class="duel" aria-hidden="true">
+        <figure>
+          <div class="frame">
+            <img src="img/lewis-hamilton.jpg" alt="" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ini',style:'background:#00d2be',textContent:'LH'}))">
+          </div>
+          <figcaption>Lewis Hamilton<small>Mercedes · 7× Champion</small></figcaption>
+        </figure>
+        <div class="vs">VS</div>
+        <figure>
+          <div class="frame">
+            <img src="img/max-verstappen.jpg" alt="" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ini',style:'background:#1e41ff',textContent:'MV'}))">
+          </div>
+          <figcaption>Max Verstappen<small>Red Bull · 4× Champion</small></figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+  <div class="kerb" aria-hidden="true"></div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>How a run works</h2>
+    <div class="steps">
+      <div class="step">
+        <h3>Pick one of two</h3>
+        <p>Click the driver you rate higher, or press the left or right arrow key. Press S to skip a pairing.</p>
+      </div>
+      <div class="step">
+        <h3>Winner stays on</h3>
+        <p>The loser is out for the rest of the run. Your pick faces the next challenger, and nobody gets a second stint.</p>
+      </div>
+      <div class="step">
+        <h3>Take the chequered flag</h3>
+        <p>When every driver has had their shot, the last one standing is your champion—complete with a shareable race card.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:12px">
+  <div class="wrap">
+    <h2>Drivers from every era</h2>
+    <p class="sub">From Fangio and Clark to Senna, Schumacher, Hamilton and Verstappen. Tap a team to browse its drivers.</p>
+    <div class="teams" id="teams"></div>
+  </div>
+</section>
+
+<footer class="dark">
+  <div class="wrap">
+    <span>GridMash. A fan-made game, not affiliated with Formula 1, the FIA, or any team.</span>
+    <span><a href="about.html">About and photo credits</a></span>
+  </div>
+</footer>
+
+<script>
+{
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const slug = s => s.toLowerCase().replace(/\s+/g, '-');
+fetch('drivers.json').then(r => r.json()).then(D => {
+  const by = {};
+  for (const d of D) (by[d.team] ??= []).push(d);
+  const teams = Object.entries(by).sort((a, b) => b[1].length - a[1].length);
+  document.getElementById('nD').textContent = D.length;
+  document.getElementById('nT').textContent = teams.length;
+  document.getElementById('teams').innerHTML = teams.map(([t, list]) => {
+    const col = list[0].color || '#e10600';
+    return `<a href="drivers.html#${encodeURIComponent(slug(t))}"><span class="dot" style="background:${esc(col)}"></span>${esc(t)} <b>${list.length}</b></a>`;
+  }).join('');
+}).catch(() => {});
+}
+</script>
+</body>
+</html>

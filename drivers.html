@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drivers · GridMash</title>
+<meta name="description" content="Every Formula 1 driver in GridMash, with search and filters by team and role.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div class="dark">
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span>GridMash</a>
+      <div class="links">
+        <a href="index.html">Home</a>
+        <a href="drivers.html" aria-current="page">Drivers</a>
+        <a href="about.html">About</a>
+        <a class="cta" href="play.html">Play</a>
+      </div>
+    </nav>
+    <div style="padding:24px 0 40px">
+      <h1>The drivers</h1>
+      <p class="lede">Every Formula 1 driver in the game, from 1950s icons to the current grid.</p>
+    </div>
+  </div>
+  <div class="kerb" aria-hidden="true"></div>
+</div>
+<section style="padding-top:8px">
+  <div class="wrap">
+    <div class="tools">
+      <input id="q" type="search" placeholder="Search by name or country" aria-label="Search by name or country">
+      <select id="team" aria-label="Team"><option value="">All teams</option></select>
+      <select id="role" aria-label="Role"><option value="">All roles</option></select>
+      <select id="sort" aria-label="Sort">
+        <option value="wins">Most wins</option>
+        <option value="titles">Most titles</option>
+        <option value="name">Name, A to Z</option>
+        <option value="team">Team</option>
+      </select>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="grid" id="grid"><p class="sub">Loading drivers…</p></div>
+  </div>
+</section>
+<footer class="dark">
+  <div class="wrap">
+    <span>GridMash. A fan-made game, not affiliated with Formula 1, the FIA, or any team.</span>
+    <span><a href="about.html">About and photo credits</a></span>
+  </div>
+</footer>
+<script src="js/drivers.js"></script>
+</body>
+</html>
